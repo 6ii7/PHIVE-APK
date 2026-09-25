@@ -1,11 +1,32 @@
-<div align="center">
+# PHive - College Freelance & Project Recruitment Platform (Android)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+PHive is an Android application built with Kotlin and Jetpack Compose that connects university lecturers with passionate student talents for college freelance projects, research opportunities, and squad collaboration.
 
-  <h1>Built with AI Studio</h2>
+## Features
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+### Commons & Exploration
+- **Project Discovery**: Browse published academic and freelance projects with real-time search, filters (Paid/Salary, Certificate, Roles: UI/UX, Frontend, Backend, Data, and Applicant Types: Individual/Team).
+- **Project Details**: Complete project briefs including salary compensation, official certification, capacity limits, skill requirements, and direct chat channels with faculty leads.
+- **Student Leaderboard**: Podium rankings (#1, #2, #3) and points breakdown by expertise (UI/UX Designer, Frontend Engineer, Data Expert, Backend).
+- **User Profiles**: Detailed profile views with biographies, skill tag clouds, experience timelines, project history, and wishlists.
+- **Direct Messaging & Inbox**: Real-time project invites, party applications, status notifications, and one-on-one direct message conversations.
+- **Persona Switcher**: Seamlessly switch between Student and Lecturer perspectives from the top app bar for full workflow testing.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### Lecturer Capabilities
+- **Publish & Manage Projects**: Create detailed project briefs with compensation types, team capacities, required skillsets, and requirements.
+- **Project Box**: Group projects into Hiring, Ongoing, and Finished states.
+- **Candidate Shortlisting & Hiring**: Review individual and team applications, read cover letters, shortlist promising students, and hire or reject candidates.
+- **Project Completion & Reviews**: Conclude projects and leave star ratings and verified feedback for students.
 
-</div>
+### Student Capabilities
+- **Apply to Projects**: Submit applications as an individual with chosen project role and cover letter, or bid together as a Party / Team.
+- **Party System**: Create collaborative squads, specify looking-for roles, and invite classmates.
+- **Project Box Tracking**: Track application progression across Applied (Waiting/Shortlisted), Accepted (Ready to Start), and Rejected statuses.
+- **Wishlist**: Bookmark interesting projects for quick access.
+
+## Tech Stack
+- **Target OS**: Android (API 26+)
+- **Language**: Kotlin 2.2.10
+- **UI Framework**: Jetpack Compose with Material Design 3
+- **Build System**: Gradle 9.3.1 with Android Gradle Plugin 9.1.1
+- **Architecture**: MVVM with Kotlin Coroutines & reactive StateFlow repository

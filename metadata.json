@@ -1,0 +1,6 @@
+{
+  "name": "Phive",
+  "description": "College freelancing and project recruitment platform connecting students and lecturers",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
