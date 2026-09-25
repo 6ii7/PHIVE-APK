@@ -46,7 +46,7 @@ fun PostProjectScreen(
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var hasSalary by remember { mutableStateOf(true) }
-    var salaryAmountText by remember { mutableStateOf("1000000") }
+    var salaryAmountText by remember { mutableStateOf("75000") }
     var paymentType by remember { mutableStateOf("project") } // "project" or "person"
     var certificate by remember { mutableStateOf(true) }
 
@@ -144,7 +144,7 @@ fun PostProjectScreen(
                         OutlinedTextField(
                             value = salaryAmountText,
                             onValueChange = { salaryAmountText = it },
-                            label = { Text("Salary Amount (IDR)") },
+                            label = { Text("Salary Amount (KES)") },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.fillMaxWidth().testTag("post_salary_input"),
                             shape = RoundedCornerShape(10.dp)

@@ -1,10 +1,13 @@
 package com.example.phive.data
 
 import com.example.phive.model.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 object PhiveRepository {
 
@@ -119,7 +122,7 @@ object PhiveRepository {
             title = "Redesign FILKOM UB Website",
             description = "Complete redesign and revitalization of the Faculty of Computer Science web portal with modern accessibility, faculty research showcase, and mobile responsiveness.",
             salary = true,
-            salaryAmount = 1200000,
+            salaryAmount = 65000,
             paymentType = "project",
             certificate = true,
             uiUxDesigner = true,
@@ -147,7 +150,7 @@ object PhiveRepository {
             title = "Financial Calculator Web App",
             description = "I need a group of students to design and implement a web-based financial calculator that calculates: Fund requirements, Financial check-up, Pension fund, and Education fund.",
             salary = true,
-            salaryAmount = 750000,
+            salaryAmount = 35000,
             paymentType = "person",
             certificate = true,
             uiUxDesigner = true,
@@ -173,7 +176,7 @@ object PhiveRepository {
             title = "Cloud Infrastructure Monitoring Dashboard",
             description = "Development of a unified real-time dashboard displaying memory, CPU utilization, network bandwidth, and alert logs across virtual research clusters.",
             salary = true,
-            salaryAmount = 1500000,
+            salaryAmount = 120000,
             paymentType = "project",
             certificate = true,
             uiUxDesigner = false,
@@ -200,7 +203,7 @@ object PhiveRepository {
             title = "E-Catalogue for Pet Accessories",
             description = "Hey students, I need someone to make an e-catalogue for pet accessory products. The accessories consist of collars, leash, harness, and pet toys with clean filtering.",
             salary = true,
-            salaryAmount = 450000,
+            salaryAmount = 25000,
             paymentType = "project",
             certificate = true,
             uiUxDesigner = true,
@@ -226,7 +229,7 @@ object PhiveRepository {
             title = "Multi-Warehouse Inventory System",
             description = "Web-based multi warehouse management application to track stock levels, batch movements, and minimize redundant inventory across campus labs.",
             salary = true,
-            salaryAmount = 1000000,
+            salaryAmount = 85000,
             paymentType = "project",
             certificate = true,
             uiUxDesigner = false,
@@ -481,6 +484,17 @@ object PhiveRepository {
         )
         _individualApplicants.update { listOf(newApplicant) + it }
 
+        // Sync to Supabase cloud
+        CoroutineScope(Dispatchers.IO).launch {
+            SupabaseClient.insertApplication(
+                projectId = projectId,
+                userId = _currentUser.value.id,
+                appliedRole = role,
+                coverLetter = coverLetter,
+                isTeam = false
+            )
+        }
+
         // Send notification to project lecturer
         val proj = _projects.value.find { it.id == projectId }
         if (proj != null) {
@@ -508,6 +522,16 @@ object PhiveRepository {
             appliedAt = "Just now"
         )
         _teamApplicants.update { listOf(newApplicant) + it }
+
+        CoroutineScope(Dispatchers.IO).launch {
+            SupabaseClient.insertApplication(
+                projectId = projectId,
+                userId = team.leaderId,
+                appliedRole = "Team ${team.name}",
+                coverLetter = coverLetter,
+                isTeam = true
+            )
+        }
 
         val proj = _projects.value.find { it.id == projectId }
         if (proj != null) {
@@ -612,6 +636,10 @@ object PhiveRepository {
             createdAt = "Just now"
         )
         _projects.update { listOf(newProj) + it }
+
+        CoroutineScope(Dispatchers.IO).launch {
+            SupabaseClient.insertProject(newProj)
+        }
     }
 
     fun updateProjectStatus(projectId: Long, newStatus: ProjectStatus) {

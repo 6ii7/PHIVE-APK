@@ -24,9 +24,14 @@ PHive is an Android application built with Kotlin and Jetpack Compose that conne
 - **Project Box Tracking**: Track application progression across Applied (Waiting/Shortlisted), Accepted (Ready to Start), and Rejected statuses.
 - **Wishlist**: Bookmark interesting projects for quick access.
 
-## Tech Stack
+## Tech Stack & Cloud Backend
 - **Target OS**: Android (API 26+)
 - **Language**: Kotlin 2.2.10
 - **UI Framework**: Jetpack Compose with Material Design 3
 - **Build System**: Gradle 9.3.1 with Android Gradle Plugin 9.1.1
 - **Architecture**: MVVM with Kotlin Coroutines & reactive StateFlow repository
+- **Cloud Backend**: **Supabase** (Superseding legacy AWS S3 and RDS)
+  - **Database**: Supabase PostgreSQL (`projects`, `applications`, `teams`, `profiles`)
+  - **Storage**: Supabase Storage bucket (`project-assets`) for documents, assets, and project files
+  - **Auth**: Supabase GoTrue authentication
+  - **Configuration**: Managed via `SUPABASE_URL` and `SUPABASE_ANON_KEY` in AI Studio Secrets panel / `.env`

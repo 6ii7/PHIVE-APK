@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Phive" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">#00214D</item>
+    <style name="Theme.Equifidy" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#7C3AED</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
+    <style name="Theme.Phive" parent="Theme.Equifidy" />
 </resources>

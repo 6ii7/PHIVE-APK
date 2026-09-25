@@ -1,6 +1,6 @@
 {
-  "name": "Phive",
-  "description": "College freelancing and project recruitment platform connecting students and lecturers",
+  "name": "Equifidy",
+  "description": "Modern freelance, project collaboration, and talent matchmaking platform with AI-powered career mentorship.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

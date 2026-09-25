@@ -230,6 +230,102 @@ fun ProfileScreen(
                         }
                     }
 
+                    // Cloud Backend Status (Supabase replaces AWS)
+                    item {
+                        Card(
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = SurfaceCard),
+                            modifier = Modifier.fillMaxWidth().testTag("supabase_status_card")
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(24.dp)
+                                                .clip(RoundedCornerShape(6.dp))
+                                                .background(Color(0xFF3ECF8E)),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text("S", color = Color.White, fontWeight = FontWeight.Black, fontSize = 14.sp)
+                                        }
+                                        Text(
+                                            text = "Cloud Backend: Supabase",
+                                            fontSize = 14.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = TextPrimary
+                                        )
+                                    }
+
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .background(Color(0xFFE8F8F0))
+                                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                                    ) {
+                                        Text(
+                                            text = if (com.example.phive.data.SupabaseClient.isConfigured) "Connected" else "Supabase Ready",
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Color(0xFF1E824C)
+                                        )
+                                    }
+                                }
+
+                                Text(
+                                    text = "Supabase PostgreSQL & Storage are active (superseding legacy AWS S3 and RDS).",
+                                    fontSize = 12.sp,
+                                    color = TextSecondary,
+                                    lineHeight = 17.sp
+                                )
+
+                                Surface(
+                                    color = LightBackground,
+                                    shape = RoundedCornerShape(8.dp),
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Column(
+                                        modifier = Modifier.padding(10.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    ) {
+                                        Text(
+                                            text = "Endpoint: ${com.example.phive.data.SupabaseClient.supabaseUrl}",
+                                            fontSize = 11.sp,
+                                            color = TextSecondary,
+                                            maxLines = 1
+                                        )
+                                        Text(
+                                            text = "Storage: ${com.example.phive.data.SupabaseClient.storageBucket} (replaces AWS S3)",
+                                            fontSize = 11.sp,
+                                            color = TextSecondary
+                                        )
+                                        Text(
+                                            text = "Currency: KES (Kenya Shillings)",
+                                            fontSize = 11.sp,
+                                            color = TextSecondary,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                        Text(
+                                            text = "Production Security: HTTPS enforced, allowBackup=false, R8 protected",
+                                            fontSize = 10.sp,
+                                            color = GreenSuccess
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
                     // Skills
                     item {
                         Card(

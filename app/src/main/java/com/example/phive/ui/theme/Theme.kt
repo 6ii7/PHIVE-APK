@@ -6,30 +6,35 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val LightColorScheme = lightColorScheme(
-    primary = DarkBlue,
+    primary = EquifidyPurple,
     onPrimary = SurfaceCard,
-    primaryContainer = SoftBlue,
-    onPrimaryContainer = DarkBlue,
-    secondary = RedGlow,
+    primaryContainer = EquifidyPurpleContainer,
+    onPrimaryContainer = EquifidyPurple,
+    secondary = EquifidyPink,
     onSecondary = SurfaceCard,
-    secondaryContainer = RedGlowLight,
-    onSecondaryContainer = DarkBlue,
+    secondaryContainer = EquifidyPinkContainer,
+    onSecondaryContainer = EquifidyDark,
+    tertiary = EquifidyOrange,
+    onTertiary = SurfaceCard,
+    tertiaryContainer = EquifidyOrangeContainer,
+    onTertiaryContainer = EquifidyDark,
     background = LightBackground,
     onBackground = TextPrimary,
     surface = SurfaceCard,
     onSurface = TextPrimary,
-    surfaceVariant = SoftBlue,
+    surfaceVariant = Color(0xFFF1F5F9),
     onSurfaceVariant = TextSecondary,
     outline = BorderLight
 )
 
 @Composable
-fun PhiveTheme(
+fun EquifidyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
@@ -38,7 +43,7 @@ fun PhiveTheme(
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
-            window.statusBarColor = DarkBlue.toArgb()
+            window.statusBarColor = EquifidyDark.toArgb()
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
         }
     }

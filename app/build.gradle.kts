@@ -1,7 +1,21 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+val envFile = rootProject.file(".env").takeIf { it.exists() } ?: rootProject.file(".env.example")
+val envProps = Properties().apply {
+    if (envFile.exists()) {
+        envFile.inputStream().use { load(it) }
+    }
+}
+
+val geminiApiKey = envProps.getProperty("GEMINI_API_KEY", "")
+val supabaseUrl = envProps.getProperty("SUPABASE_URL", "https://xyzcompany.supabase.co")
+val supabaseAnonKey = envProps.getProperty("SUPABASE_ANON_KEY", "your-supabase-anon-key")
+val supabaseStorageBucket = envProps.getProperty("SUPABASE_STORAGE_BUCKET", "project-assets")
 
 android {
     namespace = "com.example.phive"
@@ -15,6 +29,12 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+        buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
+        buildConfigField("String", "SUPABASE_STORAGE_BUCKET", "\"$supabaseStorageBucket\"")
+        buildConfigField("String", "DEFAULT_CURRENCY", "\"KES\"")
     }
 
     signingConfigs {
@@ -33,6 +53,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("debug")
         }
         debug {
             signingConfig = signingConfigs.getByName("debug")
@@ -44,6 +65,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

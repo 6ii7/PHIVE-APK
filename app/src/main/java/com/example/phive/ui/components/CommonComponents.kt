@@ -1,5 +1,6 @@
 package com.example.phive.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,12 +19,42 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.phive.R
 import com.example.phive.model.*
 import com.example.phive.ui.theme.*
+
+@Composable
+fun EquifidyLogo(
+    modifier: Modifier = Modifier,
+    iconSize: Int = 30,
+    fontSize: Int = 19
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_equifidy_logo),
+            contentDescription = "Equifidy",
+            modifier = Modifier
+                .size(iconSize.dp)
+                .clip(RoundedCornerShape(8.dp))
+        )
+        Text(
+            text = "equifidy",
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.5.sp,
+            fontSize = fontSize.sp,
+            color = Color.White
+        )
+    }
+}
 
 @Composable
 fun UserAvatar(
@@ -63,17 +94,21 @@ fun SkillChip(
     isSelected: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
-    val bg = if (isSelected) DarkBlue else SoftBlue
-    val textColor = if (isSelected) Color.White else DarkBlue
+    val bg = if (isSelected) EquifidyPurple else EquifidyPurpleContainer
+    val textColor = if (isSelected) Color.White else EquifidyPurple
+
+    val baseModifier = modifier
+        .clip(RoundedCornerShape(16.dp))
+        .background(bg)
+
+    val finalModifier = if (onClick != null) {
+        baseModifier.clickable { onClick() }
+    } else {
+        baseModifier
+    }
 
     Box(
-        modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(bg)
-            .then(
-                if (onClick != null) Modifier.clickable { onClick() } else Modifier
-            )
-            .padding(horizontal = 10.dp, vertical = 5.dp)
+        modifier = finalModifier.padding(horizontal = 10.dp, vertical = 5.dp)
     ) {
         Text(
             text = text,
@@ -120,6 +155,7 @@ fun PhiveTopBar(
     unreadNotifCount: Int,
     onUserSwitched: (User) -> Unit,
     onInboxClick: () -> Unit,
+    onGeminiClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var showUserMenu by remember { mutableStateOf(false) }
@@ -127,40 +163,37 @@ fun PhiveTopBar(
     TopAppBar(
         modifier = modifier,
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = DarkBlue,
+            containerColor = EquifidyDark,
             titleContentColor = Color.White,
             actionIconContentColor = Color.White
         ),
         title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                // Logo badge
-                Box(
-                    modifier = Modifier
-                        .size(30.dp)
-                        .clip(RoundedCornerShape(6.dp))
-                        .background(RedGlow),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "P",
-                        color = Color.White,
-                        fontWeight = FontWeight.Black,
-                        fontSize = 18.sp
-                    )
-                }
-                Text(
-                    text = "PHIVE",
-                    fontWeight = FontWeight.Black,
-                    letterSpacing = 1.5.sp,
-                    fontSize = 20.sp,
-                    color = Color.White
-                )
-            }
+            EquifidyLogo()
         },
         actions = {
+            // Gemini AI Chatbot Launcher Icon
+            if (onGeminiClick != null) {
+                IconButton(
+                    onClick = onGeminiClick,
+                    modifier = Modifier.testTag("topbar_gemini_button")
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(CircleShape)
+                            .background(EquifidyGradient),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.AutoAwesome,
+                            contentDescription = "Equifidy AI Chatbot",
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+
             // User Switcher Chip
             Box {
                 FilterChip(
@@ -172,14 +205,14 @@ fun PhiveTopBar(
                             text = "${currentUser.role.name}: ${currentUser.firstName}",
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            fontSize = 12.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                     },
                     leadingIcon = {
                         UserAvatar(
                             name = currentUser.fullName,
-                            size = 20,
+                            size = 18,
                             colorIndex = currentUser.avatarColorIndex
                         )
                     },
@@ -187,7 +220,7 @@ fun PhiveTopBar(
                         Icon(
                             imageVector = Icons.Default.ArrowDropDown,
                             contentDescription = "Switch Persona",
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(14.dp)
                         )
                     },
                     colors = FilterChipDefaults.filterChipColors(
@@ -253,7 +286,7 @@ fun PhiveTopBar(
                     badge = {
                         if (unreadNotifCount > 0) {
                             Badge(
-                                containerColor = RedGlow,
+                                containerColor = EquifidyPink,
                                 contentColor = Color.White
                             ) {
                                 Text(unreadNotifCount.toString())
@@ -332,7 +365,7 @@ fun ProjectCard(
                         Icon(
                             imageVector = if (isWishlisted) Icons.Default.Bookmark else Icons.Outlined.BookmarkBorder,
                             contentDescription = "Bookmark Project",
-                            tint = if (isWishlisted) RedGlow else TextMuted
+                            tint = if (isWishlisted) EquifidyPink else TextMuted
                         )
                     }
                 }
@@ -377,7 +410,7 @@ fun ProjectCard(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "Rp %,d".format(project.salaryAmount).replace(',', '.'),
+                            text = "KES %,d".format(project.salaryAmount),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold,
                             color = GreenSuccess
@@ -396,14 +429,14 @@ fun ProjectCard(
                         Icon(
                             imageVector = Icons.Default.Verified,
                             contentDescription = null,
-                            tint = DarkBlue,
+                            tint = EquifidyPurple,
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
                             text = "Certificate Included",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = DarkBlue
+                            color = EquifidyPurple
                         )
                     }
                 }

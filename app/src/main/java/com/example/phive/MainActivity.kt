@@ -7,12 +7,15 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -23,14 +26,12 @@ import com.example.phive.data.PhiveRepository
 import com.example.phive.model.UserRole
 import com.example.phive.ui.components.PhiveTopBar
 import com.example.phive.ui.screens.*
-import com.example.phive.ui.theme.DarkBlue
-import com.example.phive.ui.theme.PhiveTheme
-import com.example.phive.ui.theme.RedGlow
-import com.example.phive.ui.theme.SurfaceCard
+import com.example.phive.ui.theme.*
 
 sealed interface Screen {
     data object Explore : Screen
     data object ProjectBox : Screen
+    data object GeminiChat : Screen
     data object Party : Screen
     data object Leaderboard : Screen
     data object Profile : Screen
@@ -46,15 +47,15 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            PhiveTheme {
-                PhiveApp()
+            EquifidyTheme {
+                EquifidyApp()
             }
         }
     }
 }
 
 @Composable
-fun PhiveApp() {
+fun EquifidyApp() {
     val currentUser by PhiveRepository.currentUser.collectAsStateWithLifecycle()
     val allUsers by PhiveRepository.users.collectAsStateWithLifecycle()
     val projects by PhiveRepository.projects.collectAsStateWithLifecycle()
@@ -108,6 +109,9 @@ fun PhiveApp() {
                     },
                     onInboxClick = {
                         navigateTo(Screen.Inbox)
+                    },
+                    onGeminiClick = {
+                        navigateTo(Screen.GeminiChat)
                     }
                 )
             }
@@ -115,6 +119,7 @@ fun PhiveApp() {
         bottomBar = {
             if (currentScreen is Screen.Explore ||
                 currentScreen is Screen.ProjectBox ||
+                currentScreen is Screen.GeminiChat ||
                 currentScreen is Screen.Party ||
                 currentScreen is Screen.Leaderboard ||
                 currentScreen is Screen.Profile
@@ -134,9 +139,9 @@ fun PhiveApp() {
                         },
                         label = { Text("Explore", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = DarkBlue,
-                            selectedTextColor = DarkBlue,
-                            indicatorColor = Color(0xFFE8F1FC)
+                            selectedIconColor = EquifidyPurple,
+                            selectedTextColor = EquifidyPurple,
+                            indicatorColor = EquifidyPurpleContainer
                         ),
                         modifier = Modifier.testTag("nav_explore")
                     )
@@ -152,11 +157,46 @@ fun PhiveApp() {
                         },
                         label = { Text("Project Box", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = DarkBlue,
-                            selectedTextColor = DarkBlue,
-                            indicatorColor = Color(0xFFE8F1FC)
+                            selectedIconColor = EquifidyPurple,
+                            selectedTextColor = EquifidyPurple,
+                            indicatorColor = EquifidyPurpleContainer
                         ),
                         modifier = Modifier.testTag("nav_project_box")
+                    )
+
+                    // Equifidy AI Chatbot Tab
+                    NavigationBarItem(
+                        selected = currentScreen is Screen.GeminiChat,
+                        onClick = { switchTab(Screen.GeminiChat) },
+                        icon = {
+                            Box(
+                                modifier = Modifier
+                                    .size(28.dp)
+                                    .clip(CircleShape)
+                                    .then(
+                                        if (currentScreen is Screen.GeminiChat) {
+                                            Modifier.background(EquifidyGradient)
+                                        } else {
+                                            Modifier.background(EquifidyPurpleContainer)
+                                        }
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.AutoAwesome,
+                                    contentDescription = "Equifidy AI",
+                                    tint = if (currentScreen is Screen.GeminiChat) Color.White else EquifidyPurple,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
+                        },
+                        label = { Text("Equifidy AI", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = EquifidyPurple,
+                            selectedTextColor = EquifidyPurple,
+                            indicatorColor = EquifidyPurpleContainer
+                        ),
+                        modifier = Modifier.testTag("nav_gemini_chat")
                     )
 
                     NavigationBarItem(
@@ -176,7 +216,7 @@ fun PhiveApp() {
                                     Icons.Default.AddCircle
                                 },
                                 contentDescription = if (currentUser.role == UserRole.Student) "Party" else "Post Project",
-                                tint = if (currentUser.role == UserRole.Lecturer) RedGlow else LocalContentColor.current
+                                tint = if (currentUser.role == UserRole.Lecturer) EquifidyPink else LocalContentColor.current
                             )
                         },
                         label = {
@@ -187,29 +227,11 @@ fun PhiveApp() {
                             )
                         },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = DarkBlue,
-                            selectedTextColor = DarkBlue,
-                            indicatorColor = Color(0xFFE8F1FC)
+                            selectedIconColor = EquifidyPurple,
+                            selectedTextColor = EquifidyPurple,
+                            indicatorColor = EquifidyPurpleContainer
                         ),
                         modifier = Modifier.testTag("nav_party_or_post")
-                    )
-
-                    NavigationBarItem(
-                        selected = currentScreen is Screen.Leaderboard,
-                        onClick = { switchTab(Screen.Leaderboard) },
-                        icon = {
-                            Icon(
-                                imageVector = if (currentScreen is Screen.Leaderboard) Icons.Default.Leaderboard else Icons.Outlined.Leaderboard,
-                                contentDescription = "Leaderboard"
-                            )
-                        },
-                        label = { Text("Board", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = DarkBlue,
-                            selectedTextColor = DarkBlue,
-                            indicatorColor = Color(0xFFE8F1FC)
-                        ),
-                        modifier = Modifier.testTag("nav_leaderboard")
                     )
 
                     NavigationBarItem(
@@ -223,9 +245,9 @@ fun PhiveApp() {
                         },
                         label = { Text("Profile", fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = DarkBlue,
-                            selectedTextColor = DarkBlue,
-                            indicatorColor = Color(0xFFE8F1FC)
+                            selectedIconColor = EquifidyPurple,
+                            selectedTextColor = EquifidyPurple,
+                            indicatorColor = EquifidyPurpleContainer
                         ),
                         modifier = Modifier.testTag("nav_profile")
                     )
@@ -262,6 +284,13 @@ fun PhiveApp() {
                     )
                 }
 
+                is Screen.GeminiChat -> {
+                    BackHandler { popBack() }
+                    GeminiChatScreen(
+                        onBackClick = { popBack() }
+                    )
+                }
+
                 is Screen.Party -> {
                     PartyScreen(
                         currentUser = currentUser,
@@ -277,9 +306,9 @@ fun PhiveApp() {
                 }
 
                 is Screen.Leaderboard -> {
+                    BackHandler { popBack() }
                     LeaderboardScreen(
                         onUserClick = { _ ->
-                            // View user profile
                             switchTab(Screen.Profile)
                         }
                     )

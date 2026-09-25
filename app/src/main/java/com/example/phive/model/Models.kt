@@ -49,7 +49,7 @@ data class Project(
     val title: String,
     val description: String,
     val salary: Boolean,
-    val currency: String = "IDR",
+    val currency: String = "KES",
     val salaryAmount: Long = 0,
     val paymentType: String = "project", // "person" or "project"
     val certificate: Boolean = true,

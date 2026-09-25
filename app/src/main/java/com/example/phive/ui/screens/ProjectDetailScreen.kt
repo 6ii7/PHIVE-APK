@@ -294,7 +294,7 @@ fun ProjectDetailScreen(
                                 Text("Reward / Salary", fontSize = 11.sp, color = TextSecondary)
                                 if (project.salary && project.salaryAmount > 0) {
                                     Text(
-                                        text = "Rp %,d".format(project.salaryAmount).replace(',', '.'),
+                                        text = "KES %,d".format(project.salaryAmount),
                                         fontSize = 15.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = GreenSuccess

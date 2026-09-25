@@ -92,7 +92,7 @@ fun ExploreScreen(
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = SurfaceCard,
                     unfocusedContainerColor = SurfaceCard,
-                    focusedBorderColor = DarkBlue,
+                    focusedBorderColor = EquifidyPurple,
                     unfocusedBorderColor = BorderLight
                 ),
                 singleLine = true
@@ -113,7 +113,7 @@ fun ExploreScreen(
                         label = { Text(filter, fontSize = 12.sp) },
                         shape = RoundedCornerShape(20.dp),
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = DarkBlue,
+                            selectedContainerColor = EquifidyPurple,
                             selectedLabelColor = Color.White,
                             containerColor = SurfaceCard,
                             labelColor = TextSecondary
@@ -152,7 +152,7 @@ fun ExploreScreen(
                                     searchQuery = ""
                                     selectedFilter = "All"
                                 },
-                                colors = ButtonDefaults.buttonColors(containerColor = DarkBlue),
+                                colors = ButtonDefaults.buttonColors(containerColor = EquifidyPurple),
                                 modifier = Modifier.padding(top = 8.dp)
                             ) {
                                 Text("Reset Filters")
@@ -198,7 +198,7 @@ fun ExploreScreen(
         if (currentUserRole == UserRole.Lecturer) {
             FloatingActionButton(
                 onClick = onPostProjectClick,
-                containerColor = RedGlow,
+                containerColor = EquifidyPurple,
                 contentColor = Color.White,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
